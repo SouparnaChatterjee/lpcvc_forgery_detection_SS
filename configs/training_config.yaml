@@ -1,0 +1,51 @@
+# save as: configs/training_config.yaml
+
+# LPCVC Day 2: Training Configuration
+
+# Model settings
+model:
+  architecture: "mobilenetv3_small"
+  num_classes: 2
+  pretrained: true
+  input_size: 224
+
+# Training settings
+training:
+  epochs: 30
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  
+  # Learning rate schedule
+  scheduler:
+    type: "cosine"  # Options: step, cosine, plateau
+    warmup_epochs: 3
+    min_lr: 0.00001
+  
+  # Early stopping
+  early_stopping:
+    patience: 7
+    min_delta: 0.001
+
+# Data settings
+data:
+  train_dir: "data/forgery_dataset/train"
+  val_dir: "data/forgery_dataset/val"
+  test_dir: "data/forgery_dataset/test"
+  num_workers: 4
+  balance_classes: true
+
+# CPU optimization
+cpu:
+  num_threads: 4
+  
+# Checkpointing
+checkpointing:
+  save_dir: "models/checkpoints"
+  save_best_only: true
+  save_frequency: 5  # Save every N epochs
+
+# Logging
+logging:
+  log_dir: "results/logs"
+  log_frequency: 10  # Log every N batches

@@ -1,0 +1,38 @@
+# save as: configs/config.yaml
+
+# LPCVC Forgery Detection Configuration
+# Day 1: Baseline Setup
+
+project:
+  name: "LPCVC_ForgeryDetection"
+  version: "0.1.0"
+  description: "CPU-only adaptive forgery detection pipeline"
+
+# Model Configuration
+model:
+  # Options: mobilenetv3_small, mobilenetv3_large, efficientnet_lite0
+  architecture: "mobilenetv3_small"
+  num_classes: 2  # real vs forged
+  pretrained: true
+  input_size: 224
+
+# Data Configuration
+data:
+  train_dir: "data/train"
+  val_dir: "data/val"
+  test_dir: "data/test"
+  batch_size: 32
+  num_workers: 4
+
+# Inference Configuration
+inference:
+  device: "cpu"
+  num_threads: 4  # Adjust based on your CPU
+  warmup_runs: 10
+  benchmark_runs: 100
+
+# Paths
+paths:
+  models_dir: "models"
+  results_dir: "results"
+  logs_dir: "results/logs"
